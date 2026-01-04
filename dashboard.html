@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YOURSAT | Environmental Monitoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+.horizontal-card {
+  grid-column: 1 / -1; /* spans full width */
+  background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(2,6,23,0.9));
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  border: 1px solid rgba(125,211,252,0.3);
+}
+
+.horizontal-card h2 {
+  color: #9fdcff;
+  margin-bottom: 15px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.satellite-content {
+  min-height: 140px;
+  border: 2px dashed rgba(159,220,255,0.4);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.satellite-placeholder {
+  height: 100%;
+  border: 2px dashed rgba(159,220,255,0.4);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  padding: 15px;
+}
+/* FIRST ROW: 4 CARDS */
+.grid-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 40px 40px 20px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* SECOND ROW: 2 CARDS */
+.grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 20px 40px 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .grid-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-top {
+    grid-template-columns: 1fr;
+  }
+}
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0b1d2a, #102a43, #1e3a5f);
+      color: #e5f3ff;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      letter-spacing: 2px;
+      color: #9fdcff;
+    }
+
+    header p {
+      margin-top: 8px;
+      opacity: 0.85;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h2 {
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .btn {
+      margin-top: 15px;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(56,189,248,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>YOURSAT</h1>
+  <p>Environmental & Sensor Monitoring Dashboard</p>
+</header>
+<!-- TOP ROW -->
+<section class="grid-top">
+<div class="horizontal-card">
+  <h2>🛰 Live Satellite Reading</h2>
+  <div class="satellite-content">
+    Live satellite readings and processed environmental results
+    will be displayed here in real time.
+  </div>
+</div>
+
+  <div class="card">
+    <h2>🌡 Thermal Monitoring</h2>
+    <p>Real-time temperature & humidity monitoring.</p>
+    <a href="thermal.html" class="btn">Open Thermal Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>🔥 Gas Detection</h2>
+    <p>Air quality and harmful gas concentration monitoring.</p>
+    <a href="gas.html" class="btn">Open Gas Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>📏 Ultrasonic Monitoring</h2>
+    <p>Distance measurement and object detection.</p>
+    <a href="ultrasonic.html" class="btn">Open Ultrasonic Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>📷 Camera Module</h2>
+    <p>Live visual monitoring and AI-ready camera feed.</p>
+    <a href="camera.html" class="btn">Open Camera Dashboard</a>
+  </div>
+
+</section>
+
+<!-- BOTTOM ROW -->
+<section class="grid-bottom">
+
+  <div class="card">
+    <h2>🧠 AI Problem Detection</h2>
+    <p>
+      AI-driven anomaly detection across all sensor data.
+    </p>
+    <a href="ai.html" class="btn">Open AI Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>📜 Log Data</h2>
+    <p>
+      System logs, alerts, errors, and operational events.
+    </p>
+    <a href="logs.html" class="btn">Open Log Dashboard</a>
+  </div>
+
+</section>
+
+<!-- <section class="grid">
+<div class="horizontal-card">
+  <h2>🛰 Live Satellite Reading</h2>
+  <div class="satellite-content">
+    Live satellite readings and processed environmental results
+    will be displayed here in real time.
+  </div>
+</div>
+
+  <div class="card">
+    <h2>🌡 Thermal Monitoring</h2>
+    <p>
+      Real-time temperature and humidity monitoring using DHT11 sensors
+      with dynamic charts and risk analysis.
+    </p>
+    <a href="thermal.html" class="btn">Open Thermal Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>🔥 Gas Detection</h2>
+    <p>
+      Monitors harmful gas concentration levels for air quality and
+      early hazard detection.
+    </p>
+    <a href="gas.html" class="btn">Open Gas Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>📏 Ultrasonic Monitoring</h2>
+    <p>
+      Detects distance and object presence using ultrasonic sensors,
+      enabling smart safety and automation.
+    </p>
+    <a href="ultrasonic.html" class="btn">Open Ultrasonic Dashboard</a>
+  </div>
+
+  <div class="card">
+    <h2>📷 Camera Module</h2>
+    <p>
+      Live environmental visuals and future AI-based image analysis
+      support.
+    </p>
+    <a href="camera.html" class="btn">Open Camera Dashboard</a>
+  </div>
+<div class="card">
+  <h2>🧠 AI Problem Detection</h2>
+  <p>
+    AI-driven analysis to identify anomalies, risks, and environmental
+    threats across all sensor data.
+  </p>
+  <a href="ai.html" class="btn">Open AI Dashboard</a>
+</div>
+
+<div class="card">
+  <h2>📜 Log Data</h2>
+  <p>
+    System-generated logs including sensor updates, alerts,
+    errors, and operational events.
+  </p>
+  <a href="logs.html" class="btn">Open Log Dashboard</a>
+</div>
+
+</section> -->
+
+</body>
+</html>

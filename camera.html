@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Monitoring Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 15px;
+      text-decoration: none;
+      color: #38bdf8;
+      font-size: 0.9rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .status {
+      font-size: 14px;
+      padding: 6px 10px;
+      display: inline-block;
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+
+    .HIGH { background: #dc2626; }
+    .MEDIUM { background: #f59e0b; }
+    .LOW { background: #2563eb; }
+    .NONE { background: #16a34a; }
+
+    .camera-box {
+      background: #020617;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      border: 2px dashed rgba(159,220,255,0.4);
+    }
+
+    .camera-box img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .placeholder {
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<a href="dashboard.html" class="back-btn">⬅ Back to Dashboard</a>
+
+<h1>📷 Camera Monitoring Dashboard</h1>
+
+<div class="cards">
+
+  <div class="card">
+    <h3>Camera Status</h3>
+    <div id="camStatus" class="status NONE">WAITING</div>
+  </div>
+
+  <div class="card">
+    <h3>Risk Level</h3>
+    <div id="risk" class="status NONE">NONE</div>
+  </div>
+
+  <div class="card">
+    <h3>Detection</h3>
+    <div id="detection" class="status NONE">NO OBJECT</div>
+  </div>
+
+</div>
+
+<div class="camera-box">
+  <!-- 🔴 Replace src with real camera feed -->
+  <!-- Example for ESP32-CAM stream -->
+  <!-- <img src="http://localhost:5000/api/camera/feed" /> -->
+
+  <div class="placeholder">
+    Live Camera Feed Will Appear Here
+  </div>
+</div>
+
+<script>
+  async function fetchCameraStatus() {
+    try {
+      const res = await fetch("http://localhost:5000/api/camera/status");
+      const data = await res.json();
+
+      document.getElementById("camStatus").textContent = data.status;
+      document.getElementById("risk").textContent = data.risk;
+      document.getElementById("detection").textContent = data.detection;
+
+      document.getElementById("camStatus").className = "status " + data.risk;
+      document.getElementById("risk").className = "status " + data.risk;
+      document.getElementById("detection").className = "status " + data.risk;
+
+    } catch (err) {
+      console.error("Camera status fetch error:", err);
+    }
+  }
+
+  setInterval(fetchCameraStatus, 2000);
+</script>
+
+</body>
+</html>
